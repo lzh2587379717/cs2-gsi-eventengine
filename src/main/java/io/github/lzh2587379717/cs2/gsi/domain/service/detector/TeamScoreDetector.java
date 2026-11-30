@@ -11,6 +11,7 @@ import io.github.lzh2587379717.cs2.gsi.domain.event.GsiEvent;
 import io.github.lzh2587379717.cs2.gsi.domain.event.map.CtScoreEvent;
 import io.github.lzh2587379717.cs2.gsi.domain.event.map.TScoreEvent;
 import io.github.lzh2587379717.cs2.gsi.domain.model.GameState;
+import io.github.lzh2587379717.cs2.gsi.domain.model.Team;
 import io.github.lzh2587379717.cs2.gsi.domain.service.ChangeDetector;
 
 import java.util.ArrayList;
@@ -24,17 +25,26 @@ public class TeamScoreDetector implements ChangeDetector {
 			return List.of();
 		}
 
-		int prevCt = previous.getMap().getTeamCt().getScore();
-		int currCt = current.getMap().getTeamCt().getScore();
-		int prevT = previous.getMap().getTeamT().getScore();
-		int currT = current.getMap().getTeamT().getScore();
-
 		List<GsiEvent> events = new ArrayList<>();
-		if (currCt != prevCt) {
-			events.add(new CtScoreEvent(prevCt, currCt));
+
+		Team previousCt = previous.getMap().getTeamCt();
+		Team currentCt = current.getMap().getTeamCt();
+		if (previousCt != null && currentCt != null) {
+			int prevScore = previousCt.getScore();
+			int currScore = currentCt.getScore();
+			if (currScore != prevScore) {
+				events.add(new CtScoreEvent(prevScore, currScore));
+			}
 		}
-		if (currT != prevT) {
-			events.add(new TScoreEvent(prevT, currT));
+
+		Team previousT = previous.getMap().getTeamT();
+		Team currentT = current.getMap().getTeamT();
+		if (previousT != null && currentT != null) {
+			int prevScore = previousT.getScore();
+			int currScore = currentT.getScore();
+			if (currScore != prevScore) {
+				events.add(new TScoreEvent(prevScore, currScore));
+			}
 		}
 
 		return events;
