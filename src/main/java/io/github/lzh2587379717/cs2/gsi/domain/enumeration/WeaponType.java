@@ -19,6 +19,7 @@ public enum WeaponType {
 	@JsonProperty("Shotgun") SHOTGUN,
 	@JsonProperty("Machine Gun") MACHINE_GUN,
 	@JsonProperty("Grenade") GRENADE,
+	@JsonProperty("StackableItem") STACKABLE_ITEM,
 	C4
 
 }
