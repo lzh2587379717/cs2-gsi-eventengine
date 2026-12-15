@@ -7,12 +7,29 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum WeaponState {
+public enum WeaponState implements WireEnum {
 
-	@JsonProperty("active") ACTIVE,
-	@JsonProperty("holstered") HOLSTERED,
-	@JsonProperty("reloading") RELOADING
+	ACTIVE("active"),
+	HOLSTERED("holstered"),
+	RELOADING("reloading");
+
+	private final String wire;
+
+	WeaponState(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable WeaponState fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(WeaponState.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }

@@ -7,12 +7,29 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum RoundBomb {
+public enum RoundBomb implements WireEnum {
 
-	@JsonProperty("planted") PLANTED,
-	@JsonProperty("exploded") EXPLODED,
-	@JsonProperty("defused") DEFUSED
+	PLANTED("planted"),
+	EXPLODED("exploded"),
+	DEFUSED("defused");
+
+	private final String wire;
+
+	RoundBomb(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable RoundBomb fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(RoundBomb.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }

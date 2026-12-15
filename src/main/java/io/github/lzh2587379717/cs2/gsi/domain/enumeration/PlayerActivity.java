@@ -7,12 +7,29 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum PlayerActivity {
+public enum PlayerActivity implements WireEnum {
 
-	@JsonProperty("playing") PLAYING,
-	@JsonProperty("menu") MENU,
-	@JsonProperty("textinput") TEXTINPUT
+	PLAYING("playing"),
+	MENU("menu"),
+	TEXTINPUT("textinput");
+
+	private final String wire;
+
+	PlayerActivity(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable PlayerActivity fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(PlayerActivity.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }

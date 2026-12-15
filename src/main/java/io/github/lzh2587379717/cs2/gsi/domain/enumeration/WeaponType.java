@@ -7,19 +7,36 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum WeaponType {
+public enum WeaponType implements WireEnum {
 
-	@JsonProperty("Knife") KNIFE,
-	@JsonProperty("Pistol") PISTOL,
-	@JsonProperty("Rifle") RIFLE,
-	@JsonProperty("SniperRifle") SNIPER_RIFLE,
-	@JsonProperty("Submachine Gun") SUBMACHINE_GUN,
-	@JsonProperty("Shotgun") SHOTGUN,
-	@JsonProperty("Machine Gun") MACHINE_GUN,
-	@JsonProperty("Grenade") GRENADE,
-	@JsonProperty("StackableItem") STACKABLE_ITEM,
-	C4
+	KNIFE("Knife"),
+	PISTOL("Pistol"),
+	RIFLE("Rifle"),
+	SNIPER_RIFLE("SniperRifle"),
+	SUBMACHINE_GUN("Submachine Gun"),
+	SHOTGUN("Shotgun"),
+	MACHINE_GUN("Machine Gun"),
+	GRENADE("Grenade"),
+	STACKABLE_ITEM("StackableItem"),
+	C4("C4");
+
+	private final String wire;
+
+	WeaponType(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable WeaponType fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(WeaponType.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }
