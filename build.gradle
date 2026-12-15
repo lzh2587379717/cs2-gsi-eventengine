@@ -28,10 +28,15 @@ java {
 dependencies {
 	implementation(libs.spring.boot.starter)
 	implementation(libs.spring.boot.starter.webmvc)
+	implementation(libs.mapstruct)
 	compileOnly(libs.lombok)
 	annotationProcessor(libs.lombok)
+	annotationProcessor(libs.lombok.mapstruct.binding)
+	annotationProcessor(libs.mapstruct.processor)
 	testCompileOnly(libs.lombok)
 	testAnnotationProcessor(libs.lombok)
+	testAnnotationProcessor(libs.lombok.mapstruct.binding)
+	testAnnotationProcessor(libs.mapstruct.processor)
 	testImplementation(libs.spring.boot.starter.test)
 	testRuntimeOnly(libs.junit.platform.launcher)
 }
