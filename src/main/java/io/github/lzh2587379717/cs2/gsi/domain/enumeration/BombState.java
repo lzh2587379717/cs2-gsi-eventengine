@@ -7,16 +7,33 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum BombState {
+public enum BombState implements WireEnum {
 
-	@JsonProperty("carried") CARRIED,
-	@JsonProperty("dropped") DROPPED,
-	@JsonProperty("planting") PLANTING,
-	@JsonProperty("planted") PLANTED,
-	@JsonProperty("defusing") DEFUSING,
-	@JsonProperty("defused") DEFUSED,
-	@JsonProperty("exploded") EXPLODED
+	CARRIED("carried"),
+	DROPPED("dropped"),
+	PLANTING("planting"),
+	PLANTED("planted"),
+	DEFUSING("defusing"),
+	DEFUSED("defused"),
+	EXPLODED("exploded");
+
+	private final String wire;
+
+	BombState(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable BombState fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(BombState.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }

@@ -7,9 +7,28 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-public enum Side {
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-	CT,
-	T
+public enum Side implements WireEnum {
+
+	CT("CT"),
+	T("T");
+
+	private final String wire;
+
+	Side(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable Side fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(Side.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }

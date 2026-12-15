@@ -7,12 +7,29 @@
 
 package io.github.lzh2587379717.cs2.gsi.domain.enumeration;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import org.jspecify.annotations.Nullable;
 
-public enum RoundPhase {
+public enum RoundPhase implements WireEnum {
 
-	@JsonProperty("freezetime") FREEZETIME,
-	@JsonProperty("live") LIVE,
-	@JsonProperty("over") OVER
+	FREEZETIME("freezetime"),
+	LIVE("live"),
+	OVER("over");
+
+	private final String wire;
+
+	RoundPhase(String wire) {
+		this.wire = wire;
+	}
+
+	@JsonCreator
+	public static @Nullable RoundPhase fromWire(@Nullable String value) {
+		return WireEnumResolver.fromWire(RoundPhase.class, value);
+	}
+
+	@Override
+	public String wire() {
+		return wire;
+	}
 
 }
