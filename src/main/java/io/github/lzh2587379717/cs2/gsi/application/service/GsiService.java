@@ -1,0 +1,39 @@
+/*
+ * Copyright (c) 2026 LZH
+ *
+ * Licensed under the MIT License.
+ * See LICENSE file in the project root for full license information.
+ */
+
+package io.github.lzh2587379717.cs2.gsi.application.service;
+
+import io.github.lzh2587379717.cs2.gsi.domain.model.GameState;
+import io.github.lzh2587379717.cs2.gsi.infrastructure.adapter.converter.GameStateConverter;
+import io.github.lzh2587379717.cs2.gsi.infrastructure.adapter.dto.GameStateDTO;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
+
+@Service
+public class GsiService {
+
+	private final GsiStateService gsiStateService;
+	private final GsiEventPublisher eventPublisher;
+	private final GameStateConverter converter;
+
+	public GsiService(GsiStateService gsiStateService,
+					  GsiEventPublisher eventPublisher,
+					  GameStateConverter converter) {
+		this.gsiStateService = Objects.requireNonNull(gsiStateService, "gsiStateService must not be null");
+		this.eventPublisher = Objects.requireNonNull(eventPublisher, "eventPublisher must not be null");
+		this.converter = Objects.requireNonNull(converter, "converter must not be null");
+	}
+
+	public void applyGameState(GameStateDTO dto) {
+		GameState currentState = converter.toDomain(dto);
+		GameState previousState = gsiStateService.getCurrentState();
+		eventPublisher.publishChanges(previousState, currentState);
+		gsiStateService.updateCurrentState(currentState);
+	}
+
+}
