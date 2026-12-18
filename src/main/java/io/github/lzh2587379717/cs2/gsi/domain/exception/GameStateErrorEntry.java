@@ -14,8 +14,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum GameStateErrorEntry implements ErrorEntry {
 
-	GAME_STATE_PARSE_ERROR("GSI_ERROR_GAME_STATE_000", "gsi.error.game-state.parse-error"),
-	MISSING_GAME_STATE("GSI_ERROR_GAME_STATE_001", "gsi.error.game-state.missing");
+	GAME_STATE_PAYLOAD_MISSING("GSI_ERROR_GAME_STATE_000", "gsi.error.game-state.payload-missing"),
+	GAME_STATE_PARSE_ERROR("GSI_ERROR_GAME_STATE_001", "gsi.error.game-state.parse-error");
 
 	private final String errorCode;
 	private final String i18nKey;
