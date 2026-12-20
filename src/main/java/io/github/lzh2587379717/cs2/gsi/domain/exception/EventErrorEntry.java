@@ -14,8 +14,8 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public enum EventErrorEntry implements ErrorEntry {
 
-	EVENT_PUBLISH_FAILED("GSI_ERROR_EVENT_000", "gsi.error.event.publish-failed"),
-	EVENT_PROCESSING_FAILED("GSI_ERROR_EVENT_001", "gsi.error.event.processing-failed"),
+	EVENT_PROCESSING_FAILED("GSI_ERROR_EVENT_000", "gsi.error.event.processing-failed"),
+	EVENT_PUBLISH_FAILED("GSI_ERROR_EVENT_001", "gsi.error.event.publish-failed"),
 	EVENT_LISTENER_ERROR("GSI_ERROR_EVENT_002", "gsi.error.event.listener-error");
 
 	private final String errorCode;
