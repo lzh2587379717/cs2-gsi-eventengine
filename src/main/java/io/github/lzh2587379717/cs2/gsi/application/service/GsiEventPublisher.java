@@ -8,10 +8,13 @@
 package io.github.lzh2587379717.cs2.gsi.application.service;
 
 import io.github.lzh2587379717.cs2.gsi.domain.event.GsiEvent;
+import io.github.lzh2587379717.cs2.gsi.domain.exception.EventErrorEntry;
+import io.github.lzh2587379717.cs2.gsi.domain.exception.GsiException;
 import io.github.lzh2587379717.cs2.gsi.domain.model.GameState;
 import io.github.lzh2587379717.cs2.gsi.domain.service.GsiChangeDetector;
 import org.jspecify.annotations.Nullable;
 import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.core.NestedExceptionUtils;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -29,7 +32,16 @@ public class GsiEventPublisher {
 	}
 
 	public void publishChanges(@Nullable GameState previous, GameState current) {
-		List<GsiEvent> events = detector.detectChanges(previous, current);
+		List<GsiEvent> events;
+		try {
+			events = detector.detectChanges(previous, current);
+		} catch (RuntimeException e) {
+			Throwable root = NestedExceptionUtils.getMostSpecificCause(e);
+			throw GsiException.builder(EventErrorEntry.EVENT_PROCESSING_FAILED)
+					.args(root.getClass().getSimpleName())
+					.cause(e)
+					.build();
+		}
 		events.forEach(publisher::publishEvent);
 	}
 
