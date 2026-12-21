@@ -42,7 +42,16 @@ public class GsiEventPublisher {
 					.cause(e)
 					.build();
 		}
-		events.forEach(publisher::publishEvent);
+		for (GsiEvent event : events) {
+			try {
+				publisher.publishEvent(event);
+			} catch (RuntimeException e) {
+				throw GsiException.builder(EventErrorEntry.EVENT_PUBLISH_FAILED)
+						.args(event.getClass().getSimpleName())
+						.cause(e)
+						.build();
+			}
+		}
 	}
 
 }
