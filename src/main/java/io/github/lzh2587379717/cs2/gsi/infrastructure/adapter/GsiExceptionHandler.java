@@ -47,7 +47,12 @@ public class GsiExceptionHandler {
 	}
 
 	private String resolveMessage(ErrorEntry entry, Object... args) {
-		return messageResolver.resolve(entry.getI18nKey(), args);
+		try {
+			return messageResolver.resolve(entry.getI18nKey(), args);
+		} catch (RuntimeException ex) {
+			log.warn("Failed to resolve i18n message [{}]", entry.getI18nKey(), ex);
+			return GsiException.defaultMessage(entry);
+		}
 	}
 
 }
