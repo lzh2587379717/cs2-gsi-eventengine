@@ -21,9 +21,14 @@ public class GsiException extends RuntimeException {
 	private final Object @Nullable [] args;
 
 	private GsiException(ErrorEntry errorEntry, Object @Nullable [] args, @Nullable Throwable cause) {
-		super(String.format("GSI error: [%s]", errorEntry.getErrorCode()), cause);
+		super(defaultMessage(errorEntry), cause);
 		this.errorEntry = errorEntry;
 		this.args = args != null ? args : EMPTY_ARGS;
+	}
+
+	public static String defaultMessage(ErrorEntry errorEntry) {
+		Objects.requireNonNull(errorEntry, "errorEntry must not be null");
+		return String.format("GSI error: [%s]", errorEntry.getErrorCode());
 	}
 
 	public static Builder builder(ErrorEntry errorEntry) {
