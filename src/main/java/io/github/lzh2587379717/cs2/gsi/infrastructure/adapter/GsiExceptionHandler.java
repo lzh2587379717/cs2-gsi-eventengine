@@ -33,8 +33,7 @@ public class GsiExceptionHandler {
 
 	@ExceptionHandler(GsiException.class)
 	public ResponseEntity<Void> handleGsiException(GsiException e) {
-		ErrorEntry entry = e.getErrorEntry();
-		log.error(resolveMessage(entry, e.getArgs()), e);
+		log.error(resolveMessage(e.getErrorEntry(), e.getArgs()), e);
 		return EMPTY_OK_RESPONSE;
 	}
 
