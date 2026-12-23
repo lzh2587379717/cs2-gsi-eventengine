@@ -8,10 +8,7 @@
 package io.github.lzh2587379717.cs2.gsi.infrastructure.adapter;
 
 import io.github.lzh2587379717.cs2.gsi.application.util.I18nMessageResolver;
-import io.github.lzh2587379717.cs2.gsi.domain.exception.AuthenticationErrorEntry;
-import io.github.lzh2587379717.cs2.gsi.domain.exception.ErrorEntry;
-import io.github.lzh2587379717.cs2.gsi.domain.exception.GameStateErrorEntry;
-import io.github.lzh2587379717.cs2.gsi.domain.exception.GsiException;
+import io.github.lzh2587379717.cs2.gsi.domain.exception.*;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -48,6 +45,12 @@ public class GsiExceptionHandler {
 				GameStateErrorEntry.GAME_STATE_PAYLOAD_INVALID,
 				e.getMostSpecificCause().getClass().getSimpleName()
 		), e);
+		return EMPTY_OK_RESPONSE;
+	}
+
+	@ExceptionHandler(Exception.class)
+	public ResponseEntity<Void> handleUnexpected(Exception e) {
+		log.error(resolveMessage(SystemErrorEntry.UNEXPECTED_EXCEPTION, e.getClass().getSimpleName()), e);
 		return EMPTY_OK_RESPONSE;
 	}
 
