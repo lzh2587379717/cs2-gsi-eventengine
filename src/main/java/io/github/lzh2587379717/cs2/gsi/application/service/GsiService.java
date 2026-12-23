@@ -22,16 +22,20 @@ public class GsiService {
 	private final GsiStateService gsiStateService;
 	private final GsiEventPublisher eventPublisher;
 	private final GameStateConverter converter;
+	private final GsiTokenValidator tokenValidator;
 
 	public GsiService(GsiStateService gsiStateService,
 					  GsiEventPublisher eventPublisher,
-					  GameStateConverter converter) {
+					  GameStateConverter converter,
+					  GsiTokenValidator tokenValidator) {
 		this.gsiStateService = Objects.requireNonNull(gsiStateService, "gsiStateService must not be null");
 		this.eventPublisher = Objects.requireNonNull(eventPublisher, "eventPublisher must not be null");
 		this.converter = Objects.requireNonNull(converter, "converter must not be null");
+		this.tokenValidator = Objects.requireNonNull(tokenValidator, "tokenValidator must not be null");
 	}
 
 	public void applyGameState(GameStateDTO dto) {
+		tokenValidator.validate(dto.getAuth());
 		GameState currentState;
 		try {
 			currentState = converter.toDomain(dto);
