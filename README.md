@@ -127,21 +127,29 @@ cd cs2-gsi-eventengine
 
 ### Build
 
-```bash
-# Linux/macOS
-./gradlew clean build
+Linux/macOS:
 
-# Windows
+```bash
+./gradlew clean build
+```
+
+Windows:
+
+```cmd
 gradlew.bat clean build
 ```
 
 ### Run
 
-```bash
-# Linux/macOS
-./gradlew bootRun
+Linux/macOS:
 
-# Windows
+```bash
+./gradlew bootRun
+```
+
+Windows:
+
+```cmd
 gradlew.bat bootRun
 ```
 
