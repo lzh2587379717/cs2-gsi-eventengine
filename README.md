@@ -84,6 +84,27 @@ D:/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/gamestat
 > Adjust the configuration as needed, but it is recommended to keep the `data` section unchanged to ensure all features
 > work correctly.
 
+### Authentication Token
+
+The engine validates the `auth.token` carried in each GSI request against its own configured token. Set the expected
+token via the `gsi.token` property, which defaults to the `GSI_TOKEN` environment variable (falling back to `Auth`):
+
+Linux/macOS:
+
+```bash
+export GSI_TOKEN=your-secret-token
+```
+
+Windows:
+
+```cmd
+set GSI_TOKEN=your-secret-token
+```
+
+The token in the GSI configuration file (`"auth" { "token" "..." }`) must match. Requests with a missing or mismatched
+token are rejected with HTTP 401. If the configured token is blank, no token check is performed and all requests are
+accepted.
+
 ### Startup Steps
 
 1. Start CS2
