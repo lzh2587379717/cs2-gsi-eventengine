@@ -20,20 +20,18 @@ To enable Game State Integration (GSI) in CS2, you need to create a configuratio
 Navigate to your Steam installation directory and locate the `cfg` folder:
 
 ```
-<path>/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/
+<Steam>/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/
 ```
 
-Create a new folder named `gamestate-integration` inside the `cfg` folder, then place the configuration file
-`cs2-gsi-eventengine.cfg` inside it.
+Place the configuration file directly in the `cfg` folder. The file name must follow the
+`gamestate_integration_<your-service-name>.cfg` convention.
 
-> **Why create a separate folder?** The GSI configuration file can be named arbitrarily (e.g., `gsi_custom.cfg`,
-`myapp.cfg`). Creating a dedicated `gamestate-integration` folder prevents naming conflicts with existing `.cfg` files
-> or other GSI services.
+For this project, the recommended file name is `gamestate_integration_cs2-gsi-eventengine.cfg`.
 
-For example, if Steam is installed at `D:/Steam`, the final path would be:
+For example, if Steam is installed at `D:\Steam`, the final path would be:
 
 ```
-D:/Steam/steamapps/common/Counter-Strike Global Offensive/game/csgo/cfg/gamestate-integration/cs2-gsi-eventengine.cfg
+D:\Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\cfg\gamestate_integration_cs2-gsi-eventengine.cfg
 ```
 
 ### Configuration File Structure
