@@ -103,6 +103,28 @@ The token in the GSI configuration file (`"auth" { "token" "..." }`) must match.
 token are rejected with HTTP 401. If the configured token is blank, no token check is performed and all requests are
 accepted.
 
+### Message Language
+
+The locale for log and error messages is fixed by the `spring.web.locale` property, which reads the `GSI_LOCALE`
+environment variable and falls back to `en` when the variable is unset.
+
+`GSI_LOCALE` accepts both `_` and `-` separators; `en_US` and `en-US` normalize to the same locale. Bundle file names
+on disk must use the underscore form, e.g. `messages_en_US.properties`. Lookup follows the standard `ResourceBundle`
+fallback order, from the most specific locale down to the default English `messages.properties`. See the
+`src/main/resources/i18n/` folder for the languages currently provided.
+
+Linux/macOS:
+
+```bash
+export GSI_LOCALE=en
+```
+
+Windows:
+
+```cmd
+set GSI_LOCALE=en
+```
+
 ### Startup Steps
 
 1. Start CS2
