@@ -10,5 +10,14 @@ spring:
 server:
   port: 3000
 
+logging:
+  file:
+    name: ${GSI_LOG_FILE:logs/cs2-gsi-eventengine.log}
+  logback:
+    rollingpolicy:
+      max-file-size: ${GSI_LOG_MAX_FILE_SIZE:10MB}
+      max-history: ${GSI_LOG_MAX_HISTORY:30}
+      total-size-cap: ${GSI_LOG_TOTAL_SIZE_CAP:1GB}
+
 gsi:
   token: ${GSI_TOKEN:Auth}

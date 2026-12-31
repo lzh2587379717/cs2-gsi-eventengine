@@ -8,3 +8,6 @@ build/
 
 # IntelliJ IDEA
 *.iml
+
+# Logs
+logs/
