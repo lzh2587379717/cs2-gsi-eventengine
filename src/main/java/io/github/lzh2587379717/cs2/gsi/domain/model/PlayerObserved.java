@@ -13,7 +13,7 @@ import lombok.EqualsAndHashCode;
 
 @Data
 @EqualsAndHashCode(callSuper = true)
-public class PlayerObserved extends PlayerBase {
+public class PlayerObserved extends Player {
 
 	private PlayerActivity activity;
 	private String spectarget;
