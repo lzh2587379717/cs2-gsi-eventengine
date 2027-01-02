@@ -13,6 +13,7 @@ import io.github.lzh2587379717.cs2.gsi.domain.model.PlayerObserved;
 import io.github.lzh2587379717.cs2.gsi.infrastructure.adapter.dto.PlayerDTO;
 import io.github.lzh2587379717.cs2.gsi.infrastructure.adapter.dto.PlayerObservedDTO;
 import org.jspecify.annotations.Nullable;
+import org.mapstruct.InheritConfiguration;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
@@ -27,6 +28,7 @@ public interface PlayerConverter extends DtoConverter<PlayerDTO, Player> {
 	@Mapping(target = "weapons", qualifiedByName = "toWeaponMap")
 	Player toDomain(PlayerDTO dto);
 
+	@InheritConfiguration(name = "toDomain")
 	@Nullable PlayerObserved toObserved(@Nullable PlayerObservedDTO dto);
 
 	@Named("toPlayerMap")
