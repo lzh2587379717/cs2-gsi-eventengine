@@ -9,13 +9,23 @@ package io.github.lzh2587379717.cs2.gsi.infrastructure.adapter.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.util.Map;
 
 @Data
-@EqualsAndHashCode(callSuper = true)
-public class PlayerDTO extends PlayerBaseDTO {
+public class PlayerDTO {
+
+	private String steamid;
+	private String name;
+	private String clan;
+
+	@JsonProperty("observer_slot")
+	private Integer observerSlot;
+
+	private String team;
+	private PlayerStateDTO state;
+	private String position;
+	private String forward;
 
 	@JsonProperty("match_stats")
 	private PlayerMatchStatsDTO matchStats;
