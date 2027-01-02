@@ -8,14 +8,26 @@
 package io.github.lzh2587379717.cs2.gsi.domain.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import io.github.lzh2587379717.cs2.gsi.domain.enumeration.Side;
 import lombok.Data;
-import lombok.EqualsAndHashCode;
 
 import java.util.Map;
 
 @Data
-@EqualsAndHashCode(callSuper = true)
-public class Player extends PlayerBase {
+public class Player {
+
+	private String steamid;
+	private String name;
+	private String clan;
+
+	@JsonProperty("observer_slot")
+	private Integer observerSlot;
+
+	private Side team;
+	private PlayerState state;
+
+	private String position;
+	private String forward;
 
 	@JsonProperty("match_stats")
 	private PlayerMatchStats matchStats;
