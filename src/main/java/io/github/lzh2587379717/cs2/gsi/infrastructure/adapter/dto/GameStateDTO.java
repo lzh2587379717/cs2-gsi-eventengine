@@ -32,6 +32,6 @@ public class GameStateDTO {
 
 	private Map<String, GrenadeDTO> grenades;
 
-	private GameStateDTO previously;
+	private Map<String, Object> previously;
 
 }
