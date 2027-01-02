@@ -28,4 +28,6 @@ public class GameState {
 	private java.util.Map<String, Player> allPlayers;
 	private java.util.Map<String, Grenade> grenades;
 
+	private GameState previously;
+
 }
